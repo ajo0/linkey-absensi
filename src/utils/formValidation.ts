@@ -5,9 +5,11 @@ export const EMPTY_FORM_VALUES: FormValues = {
   nim: '',
   univ: '',
   kelas: '',
+  kesanPesan: '',
 };
 
 const CONTROL_CHARS_RE = /[\u0000-\u001F\u007F]/g;
+const MULTILINE_CONTROL_CHARS_RE = /[\u0000-\u0009\u000B-\u001F\u007F]/g;
 const VALID_NIM_RE = /^[A-Za-z0-9.\-/\s]+$/;
 const FORMULA_PREFIX_RE = /^[=+\-@\t\r]/;
 
@@ -18,17 +20,28 @@ export function cleanInputText(value: unknown): string {
   return value.replace(CONTROL_CHARS_RE, '').trim();
 }
 
+export function cleanMultilineText(value: unknown): string {
+  if (typeof value !== 'string') {
+    return '';
+  }
+  return value
+    .replace(/\r\n?/g, '\n')
+    .replace(MULTILINE_CONTROL_CHARS_RE, '')
+    .trim();
+}
+
 export function normalizeFormValues(raw: Partial<Record<FormField, unknown>>): FormValues {
   return {
     name: cleanInputText(raw.name),
     nim: cleanInputText(raw.nim),
     univ: cleanInputText(raw.univ),
     kelas: cleanInputText(raw.kelas),
+    kesanPesan: cleanMultilineText(raw.kesanPesan),
   };
 }
 
 export function validateField(field: FormField, rawValue: string): string | undefined {
-  const value = cleanInputText(rawValue);
+  const value = field === 'kesanPesan' ? cleanMultilineText(rawValue) : cleanInputText(rawValue);
 
   switch (field) {
     case 'name': {
@@ -73,6 +86,15 @@ export function validateField(field: FormField, rawValue: string): string | unde
       }
       return undefined;
     }
+    case 'kesanPesan': {
+      if (value.length === 0) {
+        return undefined;
+      }
+      if (value.length > 500) {
+        return 'Kesan & Pesan must be 500 characters or fewer.';
+      }
+      return undefined;
+    }
   }
 }
 
@@ -84,7 +106,7 @@ export function validateForm(raw: Partial<Record<FormField, unknown>>): {
   const normalized = normalizeFormValues(raw);
   const errors: FormErrors = {};
 
-  const fields: FormField[] = ['name', 'nim', 'univ', 'kelas'];
+  const fields: FormField[] = ['name', 'nim', 'univ', 'kelas', 'kesanPesan'];
   for (const field of fields) {
     const error = validateField(field, normalized[field]);
     if (error) {
@@ -104,12 +126,13 @@ export function hasAnyFormInput(values: FormValues): boolean {
     values.name.trim().length > 0 ||
     values.nim.trim().length > 0 ||
     values.univ.trim().length > 0 ||
-    values.kelas.trim().length > 0
+    values.kelas.trim().length > 0 ||
+    values.kesanPesan.trim().length > 0
   );
 }
 
 export function escapeSpreadsheetCell(value: string): string {
-  const cleaned = cleanInputText(value);
+  const cleaned = cleanMultilineText(value);
   if (!cleaned) {
     return '';
   }
@@ -167,7 +190,16 @@ export function formatReadableTimestamp(
 }
 
 export function buildCsvDocument(submissions: FormSubmission[]): string {
-  const headers = ['Timestamp', 'Response ID', 'Name', 'NIM', 'Univ', 'Kelas', 'Sync Mode'];
+  const headers = [
+    'Timestamp',
+    'Response ID',
+    'Name',
+    'NIM',
+    'Univ',
+    'Kelas',
+    'Kesan & Pesan',
+    'Sync Mode',
+  ];
   const lines = [
     headers.map((h) => sanitizeCsvCell(h)).join(','),
     ...submissions.map((item) =>
@@ -178,6 +210,7 @@ export function buildCsvDocument(submissions: FormSubmission[]): string {
         item.nim,
         item.univ,
         item.kelas,
+        item.kesanPesan ?? '',
         item.syncTarget,
       ]
         .map((cell) => sanitizeCsvCell(cell))
@@ -198,6 +231,7 @@ export function filterSubmissions(submissions: FormSubmission[], query: string):
       item.nim.toLowerCase().includes(q) ||
       item.univ.toLowerCase().includes(q) ||
       item.kelas.toLowerCase().includes(q) ||
+      (item.kesanPesan ?? '').toLowerCase().includes(q) ||
       item.id.toLowerCase().includes(q)
     );
   });

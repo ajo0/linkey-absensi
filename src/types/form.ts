@@ -3,6 +3,7 @@ export interface FormValues {
   nim: string;
   univ: string;
   kelas: string;
+  kesanPesan: string;
 }
 
 export type FormField = keyof FormValues;
@@ -18,6 +19,7 @@ export interface FormSubmission {
   nim: string;
   univ: string;
   kelas: string;
+  kesanPesan: string;
   syncedToGoogleSheet: boolean;
   syncTarget: SheetsIntegrationMode;
 }

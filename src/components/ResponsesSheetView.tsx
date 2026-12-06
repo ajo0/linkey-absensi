@@ -130,7 +130,7 @@ export function ResponsesSheetView({
             <input
               id="responses-search"
               type="search"
-              placeholder="Search by name, NIM, univ, or kelas..."
+              placeholder="Search by name, NIM, univ, kelas, or kesan & pesan..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full min-h-[42px] pl-10 pr-9 py-2 text-sm text-slate-900 bg-slate-50/70 border border-slate-200 rounded-lg placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-blue-600 transition-colors"
@@ -209,6 +209,7 @@ export function ResponsesSheetView({
                     <th className="py-3 px-4">NIM</th>
                     <th className="py-3 px-4">Univ</th>
                     <th className="py-3 px-4">Kelas</th>
+                    <th className="py-3 px-4">Kesan &amp; Pesan</th>
                     <th className="py-3 px-4">Submitted</th>
                     <th className="py-3 px-4 text-right">ID</th>
                     <th className="py-3 px-4 text-right w-20">Action</th>
@@ -229,6 +230,15 @@ export function ResponsesSheetView({
                       </td>
                       <td className="py-3 px-4 text-slate-700">
                         {item.kelas || <span className="text-slate-300">—</span>}
+                      </td>
+                      <td className="py-3 px-4 text-slate-700 max-w-xs">
+                        {item.kesanPesan ? (
+                          <p className="line-clamp-2 whitespace-pre-line break-words">
+                            {item.kesanPesan}
+                          </p>
+                        ) : (
+                          <span className="text-slate-300">—</span>
+                        )}
                       </td>
                       <td className="py-3 px-4 font-mono-tabular text-xs text-slate-500 whitespace-nowrap">
                         {formatReadableTimestamp(item.timestamp)}
@@ -290,6 +300,12 @@ export function ResponsesSheetView({
                   <div className="col-span-2">
                     <dt className="text-slate-400">Univ</dt>
                     <dd className="mt-0.5 text-slate-800">{item.univ || '—'}</dd>
+                  </div>
+                  <div className="col-span-2">
+                    <dt className="text-slate-400">Kesan &amp; Pesan</dt>
+                    <dd className="mt-0.5 text-slate-800 whitespace-pre-line break-words">
+                      {item.kesanPesan || '—'}
+                    </dd>
                   </div>
                 </dl>
                 <div className="mt-3 pt-2.5 border-t border-slate-100 text-[11px] font-mono-tabular text-slate-400">

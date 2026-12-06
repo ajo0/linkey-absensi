@@ -157,7 +157,7 @@ export default function App() {
           onLogout={handleLogout}
         />
 
-        <main id="top" className="flex-1 px-4 sm:px-6 py-6 sm:py-10 overflow-x-hidden">
+        <main id="top" className="flex-1 px-3 sm:px-6 py-4 sm:py-10 overflow-x-hidden">
           {!isAdminRoute ? (
             <AnimatePresence mode="wait">
               {lastSubmission ? (

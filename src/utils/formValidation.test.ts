@@ -25,12 +25,13 @@ test('requires name and rejects whitespace-only or single-char names', () => {
   assert.equal(validateField('name', '  Budi Santoso  '), undefined);
 });
 
-test('allows optional fields nim, univ, and kelas to be empty', () => {
+test('allows optional fields nim, univ, kelas, and kesanPesan to be empty', () => {
   const result = validateForm({
     name: 'Andi Pratama',
     nim: '',
     univ: '',
     kelas: '',
+    kesanPesan: '',
   });
   assert.equal(result.valid, true);
   assert.deepEqual(result.errors, {});
@@ -39,6 +40,7 @@ test('allows optional fields nim, univ, and kelas to be empty', () => {
     nim: '',
     univ: '',
     kelas: '',
+    kesanPesan: '',
   });
 });
 
@@ -48,12 +50,18 @@ test('validates optional nim format when provided', () => {
   assert.ok(validateField('nim', '13522<script>') !== undefined);
 });
 
+test('validates optional kesanPesan length limit', () => {
+  assert.equal(validateField('kesanPesan', 'Acaranya seru banget!'), undefined);
+  assert.ok(validateField('kesanPesan', 'a'.repeat(501)) !== undefined);
+});
+
 test('validateForm catches missing required name even when optional fields are filled', () => {
   const result = validateForm({
     name: '   ',
     nim: '210411100123',
     univ: 'Universitas Indonesia',
     kelas: 'IF-45-01',
+    kesanPesan: 'Mantap',
   });
   assert.equal(result.valid, false);
   assert.ok(result.errors.name);
@@ -61,8 +69,18 @@ test('validateForm catches missing required name even when optional fields are f
 });
 
 test('hasAnyFormInput detects empty vs populated forms', () => {
-  assert.equal(hasAnyFormInput({ name: '', nim: '  ', univ: '', kelas: '' }), false);
-  assert.equal(hasAnyFormInput({ name: '', nim: '', univ: 'ITB', kelas: '' }), true);
+  assert.equal(
+    hasAnyFormInput({ name: '', nim: '  ', univ: '', kelas: '', kesanPesan: '' }),
+    false
+  );
+  assert.equal(
+    hasAnyFormInput({ name: '', nim: '', univ: 'ITB', kelas: '', kesanPesan: '' }),
+    true
+  );
+  assert.equal(
+    hasAnyFormInput({ name: '', nim: '', univ: '', kelas: '', kesanPesan: 'Seru!' }),
+    true
+  );
 });
 
 test('escapeSpreadsheetCell neutralizes formula injection prefixes', () => {
@@ -82,6 +100,7 @@ test('buildCsvDocument escapes quotes and formula payloads cleanly', () => {
       nim: '13521001',
       univ: 'ITB',
       kelas: '=IF-01',
+      kesanPesan: 'Seru & bermanfaat',
       syncedToGoogleSheet: true,
       syncTarget: 'local_sheet',
     },
@@ -89,9 +108,10 @@ test('buildCsvDocument escapes quotes and formula payloads cleanly', () => {
   const csv = buildCsvDocument(rows);
   assert.ok(csv.includes('"Rina ""Rin"" Wijaya"'));
   assert.ok(csv.includes('"\'=IF-01"'));
+  assert.ok(csv.includes('"Seru & bermanfaat"'));
 });
 
-test('filterSubmissions filters across name, nim, univ, and kelas', () => {
+test('filterSubmissions filters across name, nim, univ, kelas, and kesanPesan', () => {
   const rows: FormSubmission[] = [
     {
       id: 'RES-101',
@@ -100,6 +120,7 @@ test('filterSubmissions filters across name, nim, univ, and kelas', () => {
       nim: '2206012345',
       univ: 'Universitas Indonesia',
       kelas: 'CS-A',
+      kesanPesan: 'Workshopnya keren',
       syncedToGoogleSheet: true,
       syncTarget: 'local_sheet',
     },
@@ -110,6 +131,7 @@ test('filterSubmissions filters across name, nim, univ, and kelas', () => {
       nim: '13522048',
       univ: 'Institut Teknologi Bandung',
       kelas: 'IF-31',
+      kesanPesan: 'Materi sangat jelas',
       syncedToGoogleSheet: true,
       syncTarget: 'local_sheet',
     },
@@ -117,6 +139,7 @@ test('filterSubmissions filters across name, nim, univ, and kelas', () => {
   assert.equal(filterSubmissions(rows, 'bandung').length, 1);
   assert.equal(filterSubmissions(rows, '220601').length, 1);
   assert.equal(filterSubmissions(rows, 'IF-31').length, 1);
+  assert.equal(filterSubmissions(rows, 'keren').length, 1);
   assert.equal(filterSubmissions(rows, '').length, 2);
 });
 
@@ -129,6 +152,7 @@ test('removeSubmissionById removes matching submission and reports removed statu
       nim: '2206012345',
       univ: 'UI',
       kelas: 'CS-A',
+      kesanPesan: 'Bagus',
       syncedToGoogleSheet: true,
       syncTarget: 'local_sheet',
     },
@@ -139,6 +163,7 @@ test('removeSubmissionById removes matching submission and reports removed statu
       nim: '13522048',
       univ: 'ITB',
       kelas: 'IF-31',
+      kesanPesan: 'Mantap',
       syncedToGoogleSheet: true,
       syncTarget: 'local_sheet',
     },

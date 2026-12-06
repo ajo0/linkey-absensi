@@ -118,6 +118,7 @@ export function SubmissionSuccess({
               nim: submission.nim,
               univ: submission.univ,
               kelas: submission.kelas,
+              kesanPesan: submission.kesanPesan ?? '',
             }}
             stamped
             responseId={submission.id}

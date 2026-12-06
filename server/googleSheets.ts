@@ -24,6 +24,7 @@ const SEED_SUBMISSIONS: FormSubmission[] = [
     nim: '2206012345',
     univ: 'Universitas Indonesia',
     kelas: 'CS-A',
+    kesanPesan: 'Acaranya seru dan materinya mudah diikuti.',
     syncedToGoogleSheet: true,
     syncTarget: 'local_sheet',
   },
@@ -34,6 +35,7 @@ const SEED_SUBMISSIONS: FormSubmission[] = [
     nim: '13522048',
     univ: 'Institut Teknologi Bandung',
     kelas: 'IF-31',
+    kesanPesan: 'Terima kasih untuk sesi hands-on workshopnya!',
     syncedToGoogleSheet: true,
     syncTarget: 'local_sheet',
   },
@@ -44,6 +46,7 @@ const SEED_SUBMISSIONS: FormSubmission[] = [
     nim: '21/478291/TK/52690',
     univ: 'Universitas Gadjah Mada',
     kelas: 'TI-B',
+    kesanPesan: 'Semoga ke depannya diadakan lebih sering lagi.',
     syncedToGoogleSheet: true,
     syncTarget: 'local_sheet',
   },
@@ -194,7 +197,7 @@ async function ensureSheetHeaders(
   sheetTitle: string,
   accessToken: string
 ): Promise<void> {
-  const range = `${sheetTitle}!A1:F1`;
+  const range = `${sheetTitle}!A1:G1`;
   const checkRes = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}`,
     {
@@ -215,7 +218,7 @@ async function ensureSheetHeaders(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          values: [['Timestamp', 'Response ID', 'Name', 'NIM', 'Univ', 'Kelas']],
+          values: [['Timestamp', 'Response ID', 'Name', 'NIM', 'Univ', 'Kelas', 'Kesan & Pesan']],
         }),
       }
     );
@@ -239,9 +242,10 @@ async function appendToGoogleSheetsApi(submission: FormSubmission): Promise<stri
     escapeSpreadsheetCell(submission.nim),
     escapeSpreadsheetCell(submission.univ),
     escapeSpreadsheetCell(submission.kelas),
+    escapeSpreadsheetCell(submission.kesanPesan),
   ];
 
-  const appendRange = `${sheetTitle}!A:F`;
+  const appendRange = `${sheetTitle}!A:G`;
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(config.spreadsheetId)}/values/${encodeURIComponent(appendRange)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
     {
@@ -271,7 +275,7 @@ async function readFromGoogleSheetsApi(): Promise<{
   }
   const accessToken = await getGoogleAccessToken(config.email, config.privateKey);
   const sheetTitle = await resolveSheetTitle(config.spreadsheetId, accessToken, config.sheetName);
-  const range = `${sheetTitle}!A:F`;
+  const range = `${sheetTitle}!A:G`;
 
   const res = await fetch(
     `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(config.spreadsheetId)}/values/${encodeURIComponent(range)}`,
@@ -296,6 +300,7 @@ async function readFromGoogleSheetsApi(): Promise<{
       nim: r[3] || '',
       univ: r[4] || '',
       kelas: r[5] || '',
+      kesanPesan: r[6] || '',
       syncedToGoogleSheet: true,
       syncTarget: 'sheets_api' as const,
     }))
@@ -321,6 +326,7 @@ async function appendToAppsScript(submission: FormSubmission): Promise<void> {
       nim: escapeSpreadsheetCell(submission.nim),
       univ: escapeSpreadsheetCell(submission.univ),
       kelas: escapeSpreadsheetCell(submission.kelas),
+      kesanPesan: escapeSpreadsheetCell(submission.kesanPesan),
     }),
   });
   if (!res.ok) {
@@ -371,6 +377,7 @@ export async function listSubmissions(): Promise<SubmissionsApiResponse> {
   const normalized = localItems
     .map((item) => ({
       ...item,
+      kesanPesan: typeof item.kesanPesan === 'string' ? item.kesanPesan : '',
       timestamp: formatReadableTimestamp(item.timestamp),
     }))
     .sort((a, b) => {
@@ -399,6 +406,7 @@ export async function recordSubmission(values: FormValues): Promise<FormSubmissi
     nim: values.nim,
     univ: values.univ,
     kelas: values.kelas,
+    kesanPesan: values.kesanPesan,
     syncedToGoogleSheet: mode !== 'local_sheet',
     syncTarget: mode,
   };

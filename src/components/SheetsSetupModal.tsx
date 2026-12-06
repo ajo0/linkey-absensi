@@ -26,7 +26,7 @@ const APPS_SCRIPT_SNIPPET = `function doPost(e) {
   }
 
   if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["Timestamp", "Response ID", "Name", "NIM", "Univ", "Kelas"]);
+    sheet.appendRow(["Timestamp", "Response ID", "Name", "NIM", "Univ", "Kelas", "Kesan & Pesan"]);
   }
   sheet.appendRow([
     data.timestamp || Utilities.formatDate(new Date(), Session.getScriptTimeZone(), "MMM d, yyyy, h:mm a"),
@@ -34,7 +34,8 @@ const APPS_SCRIPT_SNIPPET = `function doPost(e) {
     data.name || "",
     data.nim || "",
     data.univ || "",
-    data.kelas || ""
+    data.kelas || "",
+    data.kesanPesan || ""
   ]);
   return ContentService
     .createTextOutput(JSON.stringify({ ok: true }))

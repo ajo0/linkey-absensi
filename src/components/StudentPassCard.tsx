@@ -1,5 +1,5 @@
 import { motion } from 'motion/react';
-import { Check } from 'lucide-react';
+import { Check, Scissors } from 'lucide-react';
 import type { FormValues } from '../types/form.ts';
 
 interface StudentPassCardProps {
@@ -10,14 +10,14 @@ interface StudentPassCardProps {
   submittedAt?: string;
 }
 
-const ACCENT_PALETTES = [
+export const ACCENT_PALETTES = [
   { bg: '#DBEAFE', fg: '#1D4ED8', shape: '#F59E0B' },
   { bg: '#FEF3C7', fg: '#B45309', shape: '#2563EB' },
   { bg: '#D1FAE5', fg: '#047857', shape: '#F97316' },
   { bg: '#E0E7FF', fg: '#3730A3', shape: '#10B981' },
 ];
 
-function getPassPalette(name: string) {
+export function getPassPalette(name: string) {
   const trimmed = name.trim();
   if (!trimmed) {
     return ACCENT_PALETTES[0];
@@ -29,7 +29,7 @@ function getPassPalette(name: string) {
   return ACCENT_PALETTES[hash % ACCENT_PALETTES.length];
 }
 
-function getInitials(name: string): string {
+export function getInitials(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return '??';
   if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
@@ -45,19 +45,22 @@ export function StudentPassCard({
 }: StudentPassCardProps) {
   const palette = getPassPalette(values.name);
   const initials = getInitials(values.name);
-  const completedCount = [values.name, values.nim, values.univ, values.kelas].filter(
-    (v) => v.trim().length > 0
-  ).length;
+  const completedCount = [
+    values.name,
+    values.nim,
+    values.univ,
+    values.kelas,
+    values.kesanPesan,
+  ].filter((v) => v.trim().length > 0).length;
 
   return (
     <motion.aside
-      aria-label="Live student pass preview"
+      aria-label="Recorded student pass"
       animate={
         isSubmitting
           ? { scale: 0.97, rotate: -1.5, y: 4 }
           : { scale: 1, rotate: stamped ? 0 : 1, y: 0 }
       }
-      whileHover={stamped ? undefined : { rotate: 0, y: -2 }}
       transition={{ type: 'spring', stiffness: 320, damping: 24 }}
       className="relative bg-white border-2 border-slate-900 rounded-2xl shadow-[6px_6px_0px_#0F172A] overflow-hidden select-none"
     >
@@ -75,10 +78,10 @@ export function StudentPassCard({
           </div>
           <div className="min-w-0">
             <p className="font-mono-tabular text-[11px] font-semibold text-slate-700">
-              {stamped && responseId ? responseId : 'LIVE PASS PREVIEW'}
+              {stamped && responseId ? responseId : 'PASS PREVIEW'}
             </p>
             <p className="font-display text-sm font-bold text-slate-900 truncate">
-              {stamped ? 'Confirmed Entry' : 'Student Check-In Card'}
+              {stamped ? 'Confirmed Entry · Stub Detached' : 'Student Check-In Card'}
             </p>
           </div>
         </div>
@@ -160,6 +163,16 @@ export function StudentPassCard({
               {values.univ.trim() || 'Optional'}
             </dd>
           </div>
+          <div className="col-span-2">
+            <dt className="text-[11px] font-mono-tabular text-slate-400">05 · KESAN &amp; PESAN</dt>
+            <dd
+              className={`mt-1 text-sm leading-relaxed whitespace-pre-line break-words ${
+                values.kesanPesan.trim() ? 'text-slate-800' : 'text-slate-300'
+              }`}
+            >
+              {values.kesanPesan.trim() || 'Optional'}
+            </dd>
+          </div>
         </dl>
       </div>
 
@@ -167,6 +180,7 @@ export function StudentPassCard({
       <div className="relative flex items-center px-5" aria-hidden="true">
         <div className="w-4 h-4 -ml-7 rounded-full bg-[#F6F7FB] border-2 border-slate-900 shrink-0" />
         <div className="flex-1 border-t-2 border-dashed border-slate-300 mx-2" />
+        {stamped && <Scissors className="w-3.5 h-3.5 text-slate-400 mx-1 shrink-0" />}
         <div className="w-4 h-4 -mr-7 rounded-full bg-[#F6F7FB] border-2 border-slate-900 shrink-0" />
       </div>
 
@@ -177,14 +191,14 @@ export function StudentPassCard({
         ) : (
           <span className="text-slate-500">
             <span className="font-mono-tabular font-semibold text-slate-900">
-              {completedCount}/4
+              {completedCount}/5
             </span>{' '}
             fields filled
           </span>
         )}
 
         <div className="flex items-center gap-1.5" aria-hidden="true">
-          {[values.name, values.nim, values.univ, values.kelas].map((val, idx) => {
+          {[values.name, values.nim, values.univ, values.kelas, values.kesanPesan].map((val, idx) => {
             const filled = val.trim().length > 0;
             return (
               <motion.span
