@@ -1,0 +1,182 @@
+[
+  {
+    "id": "RES-C12D22",
+    "timestamp": "Dec 6, 2026, 7:05 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-9FCDB5",
+    "timestamp": "Dec 6, 2026, 7:04 PM",
+    "name": "Dina Test",
+    "nim": "",
+    "univ": "",
+    "kelas": "",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-43FB63",
+    "timestamp": "Dec 6, 2026, 7:03 PM",
+    "name": "Dina Test",
+    "nim": "",
+    "univ": "",
+    "kelas": "",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-5501D9",
+    "timestamp": "Dec 6, 2026, 7:03 PM",
+    "name": "Citra Drag",
+    "nim": "",
+    "univ": "",
+    "kelas": "",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-E747FC",
+    "timestamp": "Dec 6, 2026, 7:03 PM",
+    "name": "Budi Test",
+    "nim": "",
+    "univ": "",
+    "kelas": "",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-40247F",
+    "timestamp": "Dec 6, 2026, 7:02 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-778918",
+    "timestamp": "Dec 6, 2026, 7:02 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-BA5733",
+    "timestamp": "Dec 6, 2026, 7:01 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-8591D8",
+    "timestamp": "Dec 6, 2026, 7:01 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-F24902",
+    "timestamp": "Dec 6, 2026, 7:00 PM",
+    "name": "test",
+    "nim": "412313",
+    "univ": "bsu",
+    "kelas": "312",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-5DCD82",
+    "timestamp": "Dec 6, 2026, 7:00 PM",
+    "name": "Alya Putri",
+    "nim": "13522088",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45-01",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-C86F17",
+    "timestamp": "Dec 6, 2026, 6:53 PM",
+    "name": "Kai Prakoso",
+    "nim": "13522111",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-45",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-577954",
+    "timestamp": "Dec 6, 2026, 6:31 PM",
+    "name": "Tania Kusuma",
+    "nim": "13522099",
+    "univ": "ITB",
+    "kelas": "IF-32",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "apps_script"
+  },
+  {
+    "id": "RES-14FEE4",
+    "timestamp": "2026-12-06T11:17:26.539Z",
+    "name": "Dewi Lestari",
+    "nim": "",
+    "univ": "",
+    "kelas": "",
+    "syncedToGoogleSheet": false,
+    "syncTarget": "local_sheet"
+  },
+  {
+    "id": "RES-3D679B",
+    "timestamp": "2026-12-06T11:16:59.879Z",
+    "name": "Andi Pratama",
+    "nim": "13522048",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-31",
+    "syncedToGoogleSheet": false,
+    "syncTarget": "local_sheet"
+  },
+  {
+    "id": "RES-2401",
+    "timestamp": "2026-12-06T08:15:00.000Z",
+    "name": "Siti Nurhaliza",
+    "nim": "2206012345",
+    "univ": "Universitas Indonesia",
+    "kelas": "CS-A",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "local_sheet"
+  },
+  {
+    "id": "RES-2402",
+    "timestamp": "2026-12-06T08:42:00.000Z",
+    "name": "Budi Santoso",
+    "nim": "13522048",
+    "univ": "Institut Teknologi Bandung",
+    "kelas": "IF-31",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "local_sheet"
+  },
+  {
+    "id": "RES-2403",
+    "timestamp": "2026-12-06T09:10:00.000Z",
+    "name": "Rina Wijaya",
+    "nim": "21/478291/TK/52690",
+    "univ": "Universitas Gadjah Mada",
+    "kelas": "TI-B",
+    "syncedToGoogleSheet": true,
+    "syncTarget": "local_sheet"
+  }
+]
